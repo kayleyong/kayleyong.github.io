@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101312">
+  <meta name="description" content="A data scientist turning complex data into clear, useful decisions.">
+  <title>Alex Morgan — Data Scientist</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101312;
+      --surface: #171c1a;
+      --surface-2: #1e2522;
+      --line: #2b3430;
+      --text: #edf2ee;
+      --muted: #9ca9a1;
+      --accent: #a8e6bd;
+      --accent-2: #f0b58b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .skip-link { position: absolute; left: -999px; top: 8px; z-index: 20; padding: .7rem 1rem; color: var(--bg); background: var(--accent); border-radius: 6px; }
+    .skip-link:focus { left: 12px; }
+    .topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(168,230,189,.1); background: rgba(16,19,18,.88); backdrop-filter: blur(16px); }
+    .nav-wrap { width: min(var(--max), calc(100% - 48px)); min-height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 650; letter-spacing: -.03em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #456253; border-radius: 9px; color: var(--accent); font: 700 .8rem var(--mono); }
+    .brand-name { font-size: .96rem; }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--muted); padding: 10px 13px; text-decoration: none; font-size: .88rem; cursor: pointer; transition: color .2s, background .2s; border-radius: 7px; }
+    .nav-link:hover, .nav-link:focus-visible, .nav-link[aria-current="page"] { color: var(--text); background: rgba(255,255,255,.045); outline: none; }
+    .nav-link .tiny { color: var(--accent); font: .65rem var(--mono); }
+    .chevron { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+    .projects-nav.open .chevron { transform: rotate(225deg) translate(-2px,-1px); }
+    .dropdown { position: absolute; top: calc(100% + 8px); left: 0; min-width: 255px; padding: 8px; background: #191f1c; border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 18px 50px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(7px); transition: opacity .18s, transform .18s, visibility .18s; }
+    .projects-nav:hover .dropdown, .projects-nav:focus-within .dropdown, .projects-nav.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-label { padding: 8px 10px 6px; color: #748279; font: .65rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .dropdown a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; color: #dce5df; text-decoration: none; border-radius: 7px; font-size: .83rem; }
+    .dropdown a:hover, .dropdown a:focus-visible { background: #242d28; color: var(--accent); outline: none; }
+    .dropdown a span:last-child { color: #748279; font: .67rem var(--mono); }
+    .menu-toggle { display: none; width: 42px; height: 42px; color: var(--text); border: 1px solid var(--line); border-radius: 8px; background: transparent; cursor: pointer; }
+    main { overflow: hidden; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .hero { min-height: 635px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; padding-top: 62px; padding-bottom: 86px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: .72rem var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .status-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 14px rgba(168,230,189,.65); }
+    h1 { max-width: 720px; margin: 22px 0 20px; font-size: clamp(3.2rem, 7.5vw, 6.05rem); line-height: .99; letter-spacing: -.075em; font-weight: 650; }
+    h1 .accent { color: var(--accent); }
+    .type-line { display: inline-flex; align-items: center; min-height: 1.15em; color: var(--accent-2); font: 500 clamp(1.05rem, 2vw, 1.35rem)/1.3 var(--mono); letter-spacing: -.04em; }
+    .cursor { display: inline-block; width: 2px; height: 1em; margin-left: 5px; background: var(--accent-2); animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .hero-copy { max-width: 590px; margin: 22px 0 29px; color: var(--muted); font-size: 1.02rem; }
+    .hero-copy strong { color: #dfe8e2; font-weight: 550; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; padding: 0 17px; border: 1px solid var(--line); border-radius: 7px; color: var(--text); text-decoration: none; font-size: .85rem; transition: transform .2s, border-color .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); border-color: #54725f; background: var(--surface); }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: #101812; font-weight: 650; }
+    .button.primary:hover { background: #bdf1ce; }
+    .button .arrow { font-size: 1.05rem; }
+    .hero-card { position: relative; padding: 25px 22px 19px; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, #1a211e, #141917); box-shadow: 0 25px 70px rgba(0,0,0,.18); }
+    .hero-card:before { content: ""; position: absolute; right: -28px; top: -28px; width: 110px; height: 110px; border: 1px solid rgba(168,230,189,.18); border-radius: 50%; pointer-events: none; }
+    .card-top { display: flex; align-items: center; gap: 6px; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #3d4a43; }
+    .card-title { margin-left: 8px; color: #829087; font: .67rem var(--mono); }
+    .code-lines { display: grid; gap: 13px; padding: 22px 0 8px; font: .76rem/1.45 var(--mono); }
+    .code-row { display: grid; grid-template-columns: 28px 1fr; gap: 6px; }
+    .line-no { color: #536057; text-align: right; user-select: none; }
+    .code-text { color: #b5c3ba; }
+    .code-key { color: #e5a986; }
+    .code-value { color: var(--accent); }
+    .code-comment { color: #68776e; }
+    .code-indent { padding-left: 15px; }
+    .card-bottom { display: flex; justify-content: space-between; margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--line); color: #718077; font: .63rem var(--mono); }
+    .card-bottom span:last-child { color: var(--accent); }
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.012); }
+    .ticker-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; color: #92a097; font: .68rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+    .ticker-inner b { color: #506057; font-weight: 400; }
+    section.content-section { padding: 103px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 37px; }
+    .section-kicker { margin-bottom: 11px; color: var(--accent); font: .68rem var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.055em; font-weight: 580; }
+    .section-note { max-width: 375px; margin: 0; color: var(--muted); font-size: .88rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project-card { display: flex; flex-direction: column; min-height: 340px; padding: 23px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); scroll-margin-top: 100px; transition: transform .22s, border-color .22s, background .22s; }
+    .project-card:hover { transform: translateY(-4px); border-color: #476152; background: #1a211e; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; color: #7e8b82; font: .66rem var(--mono); }
+    .project-number { color: var(--accent); }
+    .project-icon { width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: 17px; border: 1px solid #35463b; border-radius: 9px; color: var(--accent); font: .8rem var(--mono); }
+    h3 { margin: 0 0 10px; font-size: 1.12rem; letter-spacing: -.025em; font-weight: 560; }
+    .project-card p { margin: 0; color: var(--muted); font-size: .81rem; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 23px; }
+    .tag { padding: 5px 8px; border: 1px solid #303b35; border-radius: 5px; color: #adbbb1; font: .63rem var(--mono); }
+    .project-link { align-self: flex-start; margin-top: 20px; color: var(--accent); text-decoration: none; font: .72rem var(--mono); }
+    .project-link:hover { text-decoration: underline; }
+    .about-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
+    .about-intro { color: #dce5df; font-size: 1.25rem; line-height: 1.55; letter-spacing: -.025em; }
+    .about-body { color: var(--muted); font-size: .91rem; }
+    .about-body p { margin: 0 0 17px; }
+    .skill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .skill { padding: 7px 10px; border: 1px solid #344039; border-radius: 6px; color: #c1cdc5; font: .68rem var(--mono); }
+    .contact-section { padding: 84px 0 72px; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 37px; border: 1px solid #35473b; border-radius: 12px; background: radial-gradient(ellipse at 85% 0%, rgba(168,230,189,.09), transparent 47%), var(--surface); }
+    .contact-box h2 { font-size: clamp(1.8rem, 4vw, 2.55rem); }
+    .contact-box p { margin: 12px 0 0; color: var(--muted); font-size: .87rem; }
+    .socials { display: flex; gap: 10px; flex-shrink: 0; }
+    .social-link { display: inline-flex; align-items: center; gap: 9px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 7px; color: #dfe8e2; text-decoration: none; font-size: .79rem; transition: border-color .2s, color .2s; }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); }
+    .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+    footer { padding: 25px 0 31px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: #77847c; font: .66rem var(--mono); }
+    .footer-inner a { color: #a6b1aa; text-decoration: none; }
+    .footer-inner a:hover { color: var(--accent); }
+    .back-top { color: var(--accent) !important; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr .75fr; gap: 30px; min-height: auto; padding: 100px 0 80px; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .about-layout { gap: 45px; }
+      .ticker-inner span:nth-of-type(5), .ticker-inner b:nth-of-type(4) { display: none; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 75px; }
+      .nav-wrap, .container { width: min(100% - 36px, var(--max)); }
+      .nav-wrap { min-height: 64px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .menu-toggle .bars, .menu-toggle .bars:before, .menu-toggle .bars:after { width: 17px; height: 1px; display: block; background: var(--text); content: ""; transition: transform .2s; }
+      .menu-toggle .bars { position: relative; }
+      .menu-toggle .bars:before { position: absolute; top: -5px; }
+      .menu-toggle .bars:after { position: absolute; top: 5px; }
+      .menu-toggle[aria-expanded="true"] .bars { background: transparent; }
+      .menu-toggle[aria-expanded="true"] .bars:before { top: 0; transform: rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] .bars:after { top: 0; transform: rotate(-45deg); }
+      .nav-links { position: absolute; top: 64px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 3px; padding: 12px 18px 18px; border-bottom: 1px solid var(--line); background: rgba(16,19,18,.98); }
+      .nav-links.open { display: flex; }
+      .nav-links > li { width: 100%; }
+      .nav-link { width: 100%; justify-content: space-between; padding: 12px 13px; }
+      .dropdown { position: static; display: none; min-width: 0; margin: 4px 0 7px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+      .projects-nav.open .dropdown { display: block; }
+      .hero { grid-template-columns: 1fr; gap: 45px; padding: 76px 0 57px; }
+      h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
+      .hero-copy { font-size: .94rem; }
+      .hero-card { max-width: 470px; }
+      .ticker-inner { flex-wrap: wrap; justify-content: flex-start; gap: 9px 14px; padding: 14px 0; font-size: .6rem; }
+      .ticker-inner span:nth-of-type(5), .ticker-inner b:nth-of-type(4) { display: inline; }
+      section.content-section { padding: 72px 0; }
+      .section-head { display: block; margin-bottom: 27px; }
+      .section-note { margin-top: 14px; }
+      .project-grid { grid-template-columns: 1fr; gap: 12px; }
+      .project-card { min-height: 290px; }
+      .about-layout { grid-template-columns: 1fr; gap: 18px; }
+      .about-intro { margin: 0; font-size: 1.13rem; }
+      .contact-section { padding: 55px 0 45px; }
+      .contact-box { display: block; padding: 25px 21px; }
+      .socials { margin-top: 23px; flex-wrap: wrap; }
+      .social-link { flex: 1; justify-content: center; }
+      .footer-inner { flex-wrap: wrap; font-size: .61rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Alex Morgan home"><span class="brand-mark">AM</span><span class="brand-name">Alex Morgan</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span class="bars"></span></button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a class="nav-link" href="#home" aria-current="page"><span class="tiny">01</span> Home</a></li>
+        <li class="projects-nav">
+          <a class="nav-link projects-trigger" href="#projects" aria-haspopup="true" aria-expanded="false"><span><span class="tiny">02</span> Projects</span><span class="chevron" aria-hidden="true"></span></a>
+          <div class="dropdown" aria-label="Project pages">
+            <div class="dropdown-label">Selected work</div>
+            <a href="#project-churn"><span>Customer churn modeling</span><span>01 ↗</span></a>
+            <a href="#project-forecast"><span>Retail demand forecast</span><span>02 ↗</span></a>
+            <a href="#project-energy"><span>Urban energy insights</span><span>03 ↗</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about"><span class="tiny">03</span> About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> Data scientist · Curious by design</div>
+        <h1 id="hero-title">Making data<br>make <span class="accent">sense.</span></h1>
+        <div class="type-line"><span id="typewriter" aria-live="polite">Insights with impact</span><span class="cursor" aria-hidden="true"></span></div>
+        <p class="hero-copy">I’m Alex, a data scientist who turns complex questions into <strong>clear insights and practical tools.</strong> I work across analytics, machine learning, and visualization to help teams make better decisions.</p>
+        <div class="actions"><a class="button primary" href="#projects">Explore my work <span class="arrow">↘</span></a><a class="button" href="mailto:hello@example.com">Get in touch <span class="arrow">↗</span></a></div>
+      </div>
+      <aside class="hero-card" aria-label="A glimpse into my data science workflow">
+        <div class="card-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="card-title">notebook / approach.py</span></div>
+        <div class="code-lines" aria-hidden="true">
+          <div class="code-row"><span class="line-no">01</span><span class="code-text"><span class="code-key">def</span> make_data_useful(question):</span></div>
+          <div class="code-row"><span class="line-no">02</span><span class="code-text code-indent code-comment"># start with the real problem</span></div>
+          <div class="code-row"><span class="line-no">03</span><span class="code-text code-indent">signal = explore(question)</span></div>
+          <div class="code-row"><span class="line-no">04</span><span class="code-text code-indent">model = build(signal)</span></div>
+          <div class="code-row"><span class="line-no">05</span><span class="code-text code-indent"><span class="code-key">return</span> <span class="code-value">clear_decisions(model)</span></span></div>
+        </div>
+        <div class="card-bottom"><span>curiosity → clarity</span><span>● ready to collaborate</span></div>
+      </aside>
+    </section>
+
+    <div class="ticker" aria-label="Areas of focus"><div class="container ticker-inner"><span>Machine learning</span><b>·</b><span>Experimentation</span><b>·</b><span>Data storytelling</span><b>·</b><span>Responsible AI</span><b>·</b><span>Decision science</span></div></div>
+
+    <section class="content-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">01 / Selected work</div><h2 id="projects-title">Projects with a point of view.</h2></div><p class="section-note">A few examples of taking messy real-world data and finding the useful signal inside.</p></div>
+        <div class="project-grid">
+          <article class="project-card" id="project-churn">
+            <div class="project-meta"><span class="project-number">PROJECT 01</span><span>2025</span></div><div class="project-icon">↗</div><h3>Customer churn modeling</h3><p>Built an interpretable early-warning model to help a subscription team understand why customers leave and where outreach matters most.</p><div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">SHAP</span></div><a class="project-link" href="mailto:hello@example.com?subject=Customer%20churn%20project">Ask me about this project ↗</a>
+          </article>
+          <article class="project-card" id="project-forecast">
+            <div class="project-meta"><span class="project-number">PROJECT 02</span><span>2024</span></div><div class="project-icon">⌁</div><h3>Retail demand forecast</h3><p>Designed a forecasting workflow that accounts for seasonality and promotions, giving planners a clearer view of inventory needs.</p><div class="tags"><span class="tag">Time series</span><span class="tag">SQL</span><span class="tag">Forecasting</span></div><a class="project-link" href="mailto:hello@example.com?subject=Retail%20forecast%20project">Ask me about this project ↗</a>
+          </article>
+          <article class="project-card" id="project-energy">
+            <div class="project-meta"><span class="project-number">PROJECT 03</span><span>2024</span></div><div class="project-icon">▤</div><h3>Urban energy insights</h3><p>Combined public energy and weather data in an interactive dashboard to surface neighborhood-level efficiency opportunities.</p><div class="tags"><span class="tag">R</span><span class="tag">Geospatial</span><span class="tag">Tableau</span></div><a class="project-link" href="mailto:hello@example.com?subject=Energy%20insights%20project">Ask me about this project ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div><div class="section-kicker">02 / A little about me</div><h2 id="about-title">Good questions<br>come first.</h2></div>
+        <div><p class="about-intro">The best analysis starts with listening. I like bridging the gap between a business question and the evidence that can answer it.</p><div class="about-body"><p>My work blends statistical thinking with practical engineering. I enjoy building things that are rigorous enough to trust and simple enough to use, from a clean data pipeline to a clear chart that changes the conversation.</p><p>When I’m away from a notebook, you’ll find me exploring a new neighborhood, reading about design, or collecting questions for the next project.</p></div><div class="skill-row" aria-label="Tools and methods"><span class="skill">Python</span><span class="skill">SQL</span><span class="skill">R</span><span class="skill">Scikit-learn</span><span class="skill">Statistics</span><span class="skill">Data visualization</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact-section container" id="contact" aria-labelledby="contact-title">
+      <div class="contact-box"><div><div class="section-kicker">Have a good question?</div><h2 id="contact-title">Let’s find the signal.</h2><p>Open to thoughtful projects, good conversations, and new collaborations.</p></div><div class="socials"><a class="social-link" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V8.99h3.56v11.46ZM22.22 0H1.78C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.78 24h20.43c.99 0 1.79-.77 1.79-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn ↗</a><a class="social-link" href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="View GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.22c.57.1.78-.25.78-.55v-2.08c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.53-.29-5.2-1.27-5.2-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.17 1.82 1.17 3.07 0 4.39-2.67 5.35-5.21 5.64.41.36.77 1.05.77 2.12v3.15c0 .3.2.66.78.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub ↗</a></div></div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year">2025</span> Alex Morgan · Built with curiosity.</span><span><a href="mailto:hello@example.com">hello@example.com</a> &nbsp;·&nbsp; <a class="back-top" href="#home">Back to top ↑</a></span></div></footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    const projectsItem = document.querySelector('.projects-nav');
+    const projectsTrigger = document.querySelector('.projects-trigger');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('open', !isOpen);
+    });
+    projectsTrigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      const isOpen = projectsItem.classList.toggle('open');
+      projectsTrigger.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.querySelectorAll('.dropdown a, .nav-links > li > a:not(.projects-trigger)').forEach((link) => {
+      link.addEventListener('click', () => {
+        projectsItem.classList.remove('open');
+        projectsTrigger.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+    document.addEventListener('click', (event) => {
+      if (!projectsItem.contains(event.target)) {
+        projectsItem.classList.remove('open');
+        projectsTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        projectsItem.classList.remove('open');
+        projectsTrigger.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+        menuButton.focus();
+      }
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const phrases = ['Insights with impact', 'Models with meaning', 'Stories in the data'];
+    const output = document.getElementById('typewriter');
+    let phraseIndex = 0, characterIndex = phrases[0].length, deleting = false;
+    function type() {
+      const phrase = phrases[phraseIndex];
+      characterIndex += deleting ? -1 : 1;
+      output.textContent = phrase.slice(0, characterIndex);
+      let delay = deleting ? 45 : 75;
+      if (!deleting && characterIndex === phrase.length) { deleting = true; delay = 1700; }
+      else if (deleting && characterIndex === 0) { deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; delay = 350; }
+      window.setTimeout(type, delay);
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.setTimeout(type, 1400);
+  </script>
+</body>
+</html>
